@@ -69,7 +69,7 @@ it with solid infill (the old 4-solid double wall cost hours of print time).
 
 ```bash
 source /home/ubuntu/workspace/.venv/bin/activate
-python -m pytest spotlight_base/tests -q
+python -m pytest archive/spotlight_base/tests -q   # ~8 s, must stay < 60 s
 ```
 
 The suite probes the cached fused solids (`base_fused.brep` = 1 solid,
