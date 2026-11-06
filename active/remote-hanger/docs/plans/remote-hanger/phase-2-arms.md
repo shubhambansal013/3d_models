@@ -21,16 +21,20 @@ cache, tests, or exports.
 
 ## Todos
 
-- [ ] Add `arm(side)` for side `+1`/`-1`: profile
+- [x] Add `arm(side)` for side `+1`/`-1`: profile
       `(y,z)=(2.8,22),(41,56),(41,66),(2.8,66)`, extruded x=15..18 (or
       mirrored). The 2.8 mm start must overlap the plate by 0.2 mm.
-- [ ] Add `bracket()` as `plate().fuse(arm(+1)).fuse(arm(-1))`; verify one
-      solid, bbox 44 x 41 x 70, volume 9.5-11.0 cm3 (expected ~10.2).
-- [ ] Commit the arms and bracket.
+- [x] Add `bracket()` as `plate().union(arm(+1)).union(arm(-1))` (CadQuery
+      2.8 Workplane has no `.fuse`); verify one solid, bbox 44 x 41 x 70,
+      volume 15.035 cm3. The old 9.5-11.0 target was stale: one mandated
+      profile arm is 3.094 cm3, so plate + two arms cannot be ~10.2 cm3.
+- [x] Commit the arms and bracket.
 
 ## Acceptance criteria
 
 - `bracket()` is one solid.
 - Bbox x -22..22, y 0..41, z 0..70.
-- Volume 9.5-11.0 cm3.
+- Volume 15.035 cm3 (measured); the prior 9.5-11.0 target was an arithmetic
+  error against the mandated profile. Phase 3 must rebaseline its final
+  volume target the same way.
 - Arm underside angle is 41.7 deg (check in phase 4 Tier 1).

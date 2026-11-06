@@ -22,6 +22,14 @@ NOTCH_W = 14.0          # Bottom notch width along x (centered)
 NOTCH_H = 6.0           # Bottom notch height along z
 NOTCH_CORNER_R = 2.0    # Notch top corner radius
 
+# ============================================================
+# Arm Dimensions (assembly frame, mm)
+# ============================================================
+ARM_T = 3.0             # Arm thickness along x; x 15..18 (mirrored -18..-15)
+ARM_X_IN = 15.0         # Inboard arm face
+ARM_X_OUT = 18.0        # Outboard arm face
+ARM_PROFILE = ((2.8, 22.0), (41.0, 56.0), (41.0, 66.0), (2.8, 66.0))
+
 # Quarter-circle midpoint inset from a sharp 90-degree corner toward its centre.
 _CORNER_K = 1.0 - 2.0 ** -0.5
 
@@ -77,8 +85,29 @@ def plate():
     return solid.cut(notch)
 
 
+def _arm_profile():
+    """Arm outline on the YZ workplane (local y,z)."""
+    wp = cq.Workplane("YZ")
+    y0, z0 = ARM_PROFILE[0]
+    wp = wp.moveTo(y0, z0)
+    for y, z in ARM_PROFILE[1:]:
+        wp = wp.lineTo(y, z)
+    return wp.close()
+
+
+def arm(side):
+    """One arm fin for side +1 (x 15..18) or -1 (x -18..-15)."""
+    x0 = ARM_X_IN if side > 0 else -ARM_X_OUT
+    return _arm_profile().extrude(ARM_T).translate((x0, 0, 0))
+
+
+def bracket():
+    """Plate with both arm fins fused; 44 x 41 x 70 mm envelope."""
+    return plate().union(arm(+1)).union(arm(-1))
+
+
 if __name__ == "__main__":
-    result = plate()
+    result = bracket()
     solid = result.val()
     bb = solid.BoundingBox()
     print("solid count:", len(solid.Solids()))

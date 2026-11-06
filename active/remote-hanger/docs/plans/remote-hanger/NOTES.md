@@ -2,13 +2,17 @@
 
 ## Current state & deviations (READ FIRST)
 
-- Current phase: phase 1 done; next is phase 2 (arms).
+- Current phase: phase 2 (arms) in-progress.
 - Plate-only geometry is frozen and verified: one solid, bbox x -22..22,
   y 0..3, z 0..70, volume 8.899 cm3. `plate()` in `base.py` returns a
   CadQuery Workplane; use `.val()` for the Solid.
-- Deviations from the written plan: bracket volume target revised from the
-  earlier ~14 cm3 to ~9.6 cm3 after plate+arm+seat arithmetic; the oracle
-  point (0,-1,40) OUT confirms there is no raised back tape pad.
+- Volume target for the final bracket is stale: the mandated arm profile
+  (root (2.8,22)) measures 3.094 cm3 per arm, so plate + two arms is ~15.0
+  cm3 before seats, not the 9.6 cm3 in the plan arithmetic. The 41.7 deg
+  underside angle confirms the z=22 root, so geometry wins over the old
+  arithmetic. Later phases must re-baseline volume acceptance.
+- Deviations from the written plan: the oracle point (0,-1,40) OUT confirms
+  there is no raised back tape pad.
 - Gotchas that still matter: the U-seat neck is intentionally asymmetric
   (0.2 mm inboard clearance, 0.6 mm outboard snap interference); do not
   "centre" it. Plate outline is built in the `XZ` workplane with

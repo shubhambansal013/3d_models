@@ -61,11 +61,13 @@ part with end heads that stop it sliding through the seats. This avoids a
   interference 0.6 mm.
   Rationale: The bar drops through a 7.6 mm neck and snaps into an 8.4 mm
   round seat. The asymmetry puts the flex on the outboard lip.
-- Decision: Bracket volume target is 9.0-10.5 cm3, not the earlier ~14 cm3.
-  Rationale: Plate (9.24) minus corners/notch (~0.34) plus two arms (1.38)
-  minus seat cuts (~0.66) gives ~9.6 cm3. Oracle point (0,-1,40) OUT rules
-  out a back tape pad. The lighter result is acceptable; no strength test is
-  planned.
+- Decision: Bracket volume is rebaselined to ~15.0 cm3 at phase 2 (measured
+  15.035 cm3 before seats). Rationale: the mandated arm profile, with its
+  41.7 deg underside from root (2.8,22), is 3.094 cm3 per arm, so plate
+  (8.899) plus two arms cannot reach the old 9.6 cm3 estimate. The earlier
+  "two arms 1.38 cm3" arithmetic was wrong. Oracle point (0,-1,40) OUT rules
+  out a back tape pad. No strength test is planned, so the heavier result is
+  acceptable; phase 3 must rebaseline again after seat cuts.
 - Decision: Print bracket back-down with arms up; print bar on its side or
   vertically with a brim. PETG default, PLA+ acceptable.
   Rationale: Bracket has no supports; bar is a simple round part.
@@ -92,7 +94,7 @@ All envelope points must be OUT of the bracket and bar at rest and after a
 | Phase | Title | Est. | Status | Notes |
 |---|---|---|---|---|
 | 1 | Scaffold + plate | ~5 min | done | 1 solid, 8.899 cm3 |
-| 2 | Arms | ~5 min | pending | |
+| 2 | Arms | ~5 min | in-progress | |
 | 3 | U-seats + bar + cache | ~8 min | pending | |
 | 4 | Export + Tier 1 | ~7 min | pending | |
 | 5 | Classifier oracle | ~6 min | pending | |
