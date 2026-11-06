@@ -23,14 +23,14 @@ Does **not** add arms, U-seats, bar, tests, cache, exports, or README.
 
 ## Todos
 
-- [ ] Create `tests/`, `scripts/`, `.cache/`, and `output/` under
+- [x] Create `tests/`, `scripts/`, `.cache/`, and `output/` under
       `active/remote-hanger/`.
-- [ ] Write `base.py` with all final params at the top and a `plate()`
+- [x] Write `base.py` with all final params at the top and a `plate()`
       function. Plate is x -22..22, y 0..3, z 0..70; top corners R8, bottom
       corners R3; bottom notch 14 wide x 6 high with R2 top corners.
-- [ ] Add a temporary `if __name__ == "__main__":` print of solid count,
+- [x] Add a temporary `if __name__ == "__main__":` print of solid count,
       bbox, and volume; run it and record the measured numbers.
-- [ ] Commit the scaffold and plate.
+- [x] Commit the scaffold and plate.
 
 ## Acceptance criteria
 
