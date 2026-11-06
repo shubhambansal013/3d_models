@@ -73,6 +73,12 @@ part with end heads that stop it sliding through the seats. This avoids a
   Rationale: the exact seat cut plus the frozen arm profile leaves the
   outboard snap lip point-connected (3 solids). The buttress keeps the lip
   attached without changing the mandated cut dimensions.
+- Decision: Prioritize low filament and a light remote over stiffness. The
+  current ~16.5 cm3 / ~20.5 g total is acceptable; do not add strength ribs,
+  thicker walls, or extra gussets. The only added material is the small
+  phase-3 seat buttress needed to keep the snap lip attached as one solid.
+  Rationale: User reaffirmed the remote is very light and the hanger does not
+  need to be sturdy.
 - Decision: Print bracket back-down with arms up; print bar on its side or
   vertically with a brim. PETG default, PLA+ acceptable.
   Rationale: Bracket has no supports; bar is a simple round part.

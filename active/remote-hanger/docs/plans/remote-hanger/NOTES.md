@@ -22,6 +22,9 @@
   un-seated arm volume from 15.035 to 15.119 cm3; final bracket is 14.463.
 - Deviation: bar bbox is 39.4 x 9.5 x 9.5, not 39.4 x 8 x 8, because the
   O9.5 heads exceed the O8 shaft in y/z. Keep the head diameter 9.5 checks.
+- User reaffirmed: low filament and light remote, no sturdy requirement. Keep
+  the total near ~16.5 cm3 / ~20.5 g; do not add strength ribs or thicken
+  walls. The phase-3 seat buttress is only for single-solid connectivity.
 - Gotchas that still matter: the U-seat neck is intentionally asymmetric
   (0.2 mm inboard clearance, 0.6 mm outboard snap interference); do not
   "centre" it. Plate outline is built in the `XZ` workplane with
