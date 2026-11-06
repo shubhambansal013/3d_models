@@ -108,7 +108,7 @@ All envelope points must be OUT of the bracket and bar at rest and after a
 | 2 | Arms | ~5 min | done | 1 solid, 15.035 cm3 |
 | 3 | U-seats + bar + cache | ~8 min | done | 1 solid, 14.463 cm3; bar 2.042 cm3 |
 | 4 | Export + Tier 1 | ~7 min | done | 18 Tier 1 tests; 4 exports |
-| 5 | Classifier oracle | ~6 min | pending | |
+| 5 | Classifier oracle | ~6 min | done | 29/29 oracle points pass |
 | 6 | Seat fit + lift-off | ~7 min | pending | |
 | 7 | Printability + full suite | ~6 min | pending | |
 | 8 | README + goldens | ~7 min | pending | |

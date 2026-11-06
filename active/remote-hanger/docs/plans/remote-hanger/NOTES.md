@@ -2,7 +2,7 @@
 
 ## Current state & deviations (READ FIRST)
 
-- Current phase: phase 4 done; next is phase 5 (classifier oracle).
+- Current phase: phase 5 done; next is phase 6 (seat fit + lift-off).
 - Final bracket is verified: one solid, bbox x -22..22, y 0..41, z 0..70,
   volume 14.463 cm3. Final bar is one solid, bbox x -19.7..19.7,
   y 30.25..39.75, z 51.25..60.75, volume 2.042 cm3.
@@ -28,6 +28,9 @@
 - Exports: `output/bracket.step`, `output/bracket.stl`, `output/bar.step`,
   `output/bar.stl` written by `base.py` `export_parts()` in the `__main__`
   block (STL tolerance 0.1, angular 0.5).
+- Tier 2: `tests/test_classifier.py` has the fixed oracle, 21 bracket + 8 bar
+  points (29 tests), all green in ~0.05 s against the cached fused BREPs. No
+  point needed investigation.
 - Tier 1: `tests/test_parameters.py` has 18 pure-arithmetic tests, all green
   in ~0.04 s. `tests/conftest.py` loads the cached fused BREPs, exposes
   `Probe.contains()` (IN/ON occupied, `Perform(p,1e-3)`), and provides
@@ -109,3 +112,10 @@
   is the arm tip minus the round-seat far edge. All are documented in the
   test docstrings/assertions.
 - Commits: `430a9d2` (exports + tape params), `b8c6ecd` (Tier 1 + conftest).
+
+## 2026-11-06 — phase 5 executed
+- Added `tests/test_classifier.py` with exactly the phase-file oracle: 21
+  bracket + 8 bar fixed points, parametrized as `(point, expected)`.
+- `python -m pytest active/remote-hanger/tests/test_classifier.py -q`:
+  29 passed in 0.05 s. No failures, so no cache/probe investigation needed.
+- Commit `446b7fa` (oracle).
