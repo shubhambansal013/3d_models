@@ -1,0 +1,121 @@
+# Plan: Remote Hanger
+
+> **Executing this plan:** You are in execution mode. Load the `phased-work`
+> skill and follow `references/execution.md`. Each phase runs in a fresh
+> subagent session via the Task tool, which applies
+> `references/executor.md`.
+
+## Overview
+
+A two-piece, tape-mounted hanger for a hospital-recliner remote. The remote
+has an open J/S hook on its back: 25 mm wide, 60 mm long, 15-25 mm mouth,
+2-4 mm material. The hanger sticks to the flat wooden side rail of a single
+bed with removable Command strips. The remote hook drops into an open cradle;
+a snap-in bar gives it something to hang on, and the open top lets the remote
+lift off without tools.
+
+The bracket is a 44 x 70 x 3 mm plate with two 3 mm arms projecting 38 mm
+outward. The arms carry U-seats for an 8 mm bar. The bar is a separate printed
+part with end heads that stop it sliding through the seats. This avoids a
+30 mm unsupported bridge and lets the bar snap in after printing.
+
+## Goals
+
+- Fit the stated J/S hook across mouth 15-25 mm and material 2-4 mm.
+- Hold the remote + hook (under 300 g) without a strength test.
+- Mount with removable tape only; no screws, clamps, or bed modification.
+- Lightweight: target under ~20 g total, no supports, ~45-60 min print.
+- Verify with a deterministic tiered pytest suite using OCC containment.
+
+## Non-goals
+
+- No load-to-failure or fatigue testing.
+- No simulation of every hook trajectory; only the stated envelope and a
+  straight vertical lift-off.
+- No multi-material, no color matching, no cable management.
+- No archive move in this plan; the model stays under `active/` until the
+  user says otherwise.
+
+## Key decisions
+
+- Decision: Split the hanger into bracket + snap-in bar.
+  Rationale: A one-piece U cradle with a 30 mm span would need a bridge or
+  support. The separate bar prints on its side and snaps in from above.
+- Decision: Assembly frame is x along the rail, y outward from the rail,
+  z up. Plate back is y=0, front y=3; plate bottom z=0, top z=70.
+  Rationale: One frame for all tests; no per-test offsets.
+- Decision: Plate 44 x 70 x 3 mm, top corners R8, bottom corners R3, bottom
+  notch 14 x 6 mm with R2 top corners. Tape pad is the flat 30 x 50 mm back
+  region z=6..56; it adds no geometry.
+  Rationale: 30 mm tape fits inside the 36 mm flat band between the top and
+  bottom radii; the notch clears the rail edge.
+- Decision: Two arms, 3 mm thick, x=15..18 and x=-18..-15, profile
+  (y,z)=(2.8,22),(41,56),(41,66),(2.8,66). The 2.8 mm start buries 0.2 mm
+  into the plate for a true union. Underside angle is 41.7 deg (< 45 deg).
+  Rationale: No supports, open 30 mm channel, side stops at x=+/-15.
+- Decision: Bar is O8 x 36.8 mm shaft centered at (y=35,z=56), with
+  O9.5 x 1.5 mm heads at x=+/-18.95 (inner faces +/-18.2, outer +/-19.7).
+  Rationale: Heads clear the arm outer faces by 0.2 mm and stop axial slide.
+- Decision: U-seat cut is x=14.5..18.5, box y=30.8..38.4, z=52..67, plus a
+  cylinder r=4.2 at (y=35,z=56). Inboard clearance 0.2 mm; outboard snap
+  interference 0.6 mm.
+  Rationale: The bar drops through a 7.6 mm neck and snaps into an 8.4 mm
+  round seat. The asymmetry puts the flex on the outboard lip.
+- Decision: Bracket volume target is 9.0-10.5 cm3, not the earlier ~14 cm3.
+  Rationale: Plate (9.24) minus corners/notch (~0.34) plus two arms (1.38)
+  minus seat cuts (~0.66) gives ~9.6 cm3. Oracle point (0,-1,40) OUT rules
+  out a back tape pad. The lighter result is acceptable; no strength test is
+  planned.
+- Decision: Print bracket back-down with arms up; print bar on its side or
+  vertically with a brim. PETG default, PLA+ acceptable.
+  Rationale: Bracket has no supports; bar is a simple round part.
+
+## Hook envelope
+
+The phase-6 hook probe uses x=+/-12.5, bar centre (y,z)=(35,56), hook material
+thickness 4, bar radius 4. For mouth 15 and 25:
+
+- Long leg: y=35+mouth/2+0.5 .. 35+mouth/2+4;
+  z=56-60 .. 56+(mouth/2-4).
+- Short tip: y=35-mouth/2-4 .. 35-0.5;
+  z=56+(mouth/2-4) .. 56+10.
+- Top curve: y=35-mouth/2+0.5 .. 35+mouth/2-0.5;
+  z=56+4+0.5 .. 56+(mouth/2-4)+4.
+- Bottom curve: same y as top curve;
+  z=56-4-4-0.5 .. 56-4-0.5.
+
+All envelope points must be OUT of the bracket and bar at rest and after a
++20 mm vertical lift.
+
+## Phase status
+
+| Phase | Title | Est. | Status | Notes |
+|---|---|---|---|---|
+| 1 | Scaffold + plate | ~5 min | pending | |
+| 2 | Arms | ~5 min | pending | |
+| 3 | U-seats + bar + cache | ~8 min | pending | |
+| 4 | Export + Tier 1 | ~7 min | pending | |
+| 5 | Classifier oracle | ~6 min | pending | |
+| 6 | Seat fit + lift-off | ~7 min | pending | |
+| 7 | Printability + full suite | ~6 min | pending | |
+| 8 | README + goldens | ~7 min | pending | |
+| 9 | Final verify + prune | ~5 min | pending | |
+
+Status values: `pending`, `in-progress`, `done`.
+
+## Phase files
+
+- `phase-1-scaffold-plate.md`
+- `phase-2-arms.md`
+- `phase-3-u-seat-bar-cache.md`
+- `phase-4-export-tier1.md`
+- `phase-5-oracle.md`
+- `phase-6-seat-lift.md`
+- `phase-7-printability-suite.md`
+- `phase-8-readme-goldens.md`
+- `phase-9-final-prune.md`
+
+## Shared notes
+
+See `NOTES.md` in this directory: the "Current state & deviations" block at
+the top reflects the plan as it stands now; the log below is history.
