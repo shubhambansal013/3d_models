@@ -2,7 +2,7 @@
 
 ## Current state & deviations (READ FIRST)
 
-- Current phase: phase 3 done; next is phase 4 (export + Tier 1).
+- Current phase: phase 4 done; next is phase 5 (classifier oracle).
 - Final bracket is verified: one solid, bbox x -22..22, y 0..41, z 0..70,
   volume 14.463 cm3. Final bar is one solid, bbox x -19.7..19.7,
   y 30.25..39.75, z 51.25..60.75, volume 2.042 cm3.
@@ -25,6 +25,17 @@
 - User reaffirmed: low filament and light remote, no sturdy requirement. Keep
   the total near ~16.5 cm3 / ~20.5 g; do not add strength ribs or thicken
   walls. The phase-3 seat buttress is only for single-solid connectivity.
+- Exports: `output/bracket.step`, `output/bracket.stl`, `output/bar.step`,
+  `output/bar.stl` written by `base.py` `export_parts()` in the `__main__`
+  block (STL tolerance 0.1, angular 0.5).
+- Tier 1: `tests/test_parameters.py` has 18 pure-arithmetic tests, all green
+  in ~0.04 s. `tests/conftest.py` loads the cached fused BREPs, exposes
+  `Probe.contains()` (IN/ON occupied, `Perform(p,1e-3)`), and provides
+  `bracket_probe`/`bar_probe` plus assembly-frame `bracket_contains`/
+  `bar_contains`. Cache volume gates: bracket 13.8-14.8, bar 1.9-2.2 cm3.
+- Added `TAPE_W=30`, `TAPE_L=50`, `TAPE_Z_MIN=6`, `TAPE_Z_MAX=56` to
+  `base.py` so the tape-pad Tier 1 invariants derive from params. They add no
+  geometry, so the caches are still valid.
 - Gotchas that still matter: the U-seat neck is intentionally asymmetric
   (0.2 mm inboard clearance, 0.6 mm outboard snap interference); do not
   "centre" it. Plate outline is built in the `XZ` workplane with
@@ -78,3 +89,23 @@
   specifies O9.5 heads and phase 4/5 check head diameter 9.5.
 - Effort note: diagnosing the lip disconnection (and testing buttress vs
   arm-offset options) took longer than the ~8 min estimate.
+
+## 2026-11-06 — phase 4 executed
+- Added `export_parts()` and called it from `base.py`'s `__main__`; wrote
+  non-empty `output/bracket.step` (160,636 B), `output/bracket.stl`
+  (17,884 B), `output/bar.step` (14,524 B), `output/bar.stl` (15,484 B).
+- Added `tests/conftest.py` (cached BREP loader, `Probe`, assembly-frame
+  `bracket_contains`/`bar_contains`, cache-volume gates) and
+  `tests/test_parameters.py` (18 Tier 1 tests, all pass).
+- Added tape pads constants to `base.py` so the tape/notch invariants derive
+  from params; no geometry change, caches untouched.
+- Deviation: the phase-4 shorthand was written against stale geometry, so
+  several invariants were re-derived against current params: "28 >= 26" is
+  the plate flat top width (`PLATE_W - 2*TOP_CORNER_R = 28`) vs the widest
+  stated hook mouth plus 1 mm (26); "tape 30 <= 36" is `TAPE_W` vs the
+  arm outboard span (`2*ARM_X_OUT = 36`); "56 <= 66" is `TAPE_Z_MAX` vs the
+  arm top; "notch 6 <= 6" is `NOTCH_H <= TAPE_Z_MIN`. "seat-bar gap 0.4" is
+  the diametral round-seat gap (`2*SEAT_R - 2*BAR_R`). "outboard lip 1.8"
+  is the arm tip minus the round-seat far edge. All are documented in the
+  test docstrings/assertions.
+- Commits: `430a9d2` (exports + tape params), `b8c6ecd` (Tier 1 + conftest).
