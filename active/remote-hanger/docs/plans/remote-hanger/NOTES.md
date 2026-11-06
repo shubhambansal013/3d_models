@@ -7,11 +7,10 @@
   z 0..70, volume 15.035 cm3. `bracket()` returns a CadQuery Workplane;
   use `.val()` for the Solid. `arm(side)` handles +1 (x 15..18) and -1
   (x -18..-15).
-- Volume targets are stale: the mandated arm profile (root (2.8,22))
-  measures 3.094 cm3 per arm, so plate + two arms is 15.035 cm3, not the
-  9.6 cm3 in the plan arithmetic. The 41.7 deg underside angle confirms the
-  z=22 root, so geometry wins. Phase 3 must rebaseline its final bracket
-  volume (expect roughly 14.1-14.3 cm3 after seat cuts, to be measured).
+- Volume targets rebaselined: the mandated arm profile (root (2.8,22))
+  measures 3.094 cm3 per arm, so plate + two arms is 15.035 cm3. Phase 3's
+  final bracket target is now 13.8-14.8 cm3 (expected ~14.38 after two seat
+  cuts, to be measured).
 - Deviations from the written plan: `plate().union(...)` is used instead of
   `.fuse(...)` because CadQuery 2.8 Workplane has no `fuse`; the geometry is
   the same. The oracle point (0,-1,40) OUT confirms there is no raised back
@@ -21,7 +20,7 @@
   "centre" it. Plate outline is built in the `XZ` workplane with
   `extrude(-PLATE_T)`, which maps local (x,z) to assembly (x,z) and gives
   y 0..3.
-- Next up: execute phase 2, add the two arms at x=15..18 and x=-18..-15.
+- Next up: execute phase 3, add the U-seats, bar, and cache.
 
 ---
 

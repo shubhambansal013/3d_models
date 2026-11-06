@@ -24,7 +24,7 @@ Owns `useat_cut()`, final `bracket()`, `bar()`, and
       a cylinder r=4.2 along x at (y=35,z=56). Cut both arms. Do not centre
       the neck: inboard wall y=30.8, outboard wall y=38.4.
 - [ ] Verify final `bracket()` is one solid, bbox 44 x 41 x 70, volume
-      9.0-10.5 cm3 (expected ~9.6).
+      13.8-14.8 cm3 (expected ~14.38 after two seat cuts).
 - [ ] Add `bar()`: O8 shaft length 36.8 along x, centred at (y=35,z=56);
       O9.5 x 1.5 heads at x=+/-18.95. Heads overlap the shaft by 0.2 mm so
       the result is one solid. Verify bbox 39.4 x 8 x 8, volume 1.9-2.2 cm3.
@@ -36,6 +36,6 @@ Owns `useat_cut()`, final `bracket()`, `bar()`, and
 ## Acceptance criteria
 
 - `bracket()` and `bar()` are each one solid.
-- Bracket volume 9.0-10.5 cm3; bar volume 1.9-2.2 cm3.
+- Bracket volume 13.8-14.8 cm3; bar volume 1.9-2.2 cm3.
 - Cache files exist and reload as one solid each.
 - `python -m py_compile active/remote-hanger/base.py` passes.

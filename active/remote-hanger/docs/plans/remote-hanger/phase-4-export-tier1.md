@@ -26,7 +26,7 @@ Owns `output/` exports, `tests/conftest.py` (loader/probe/frame only), and
 - [ ] Write `tests/conftest.py` with OCC BREP loading, `Probe.contains()`
       (IN/ON occupied, `Perform(p,1e-3)`), `bracket_contains`, and
       `bar_contains` in the assembly frame. Cache-volume sanity ranges:
-      bracket 9.0-10.5 cm3, bar 1.9-2.2 cm3.
+      bracket 13.8-14.8 cm3, bar 1.9-2.2 cm3.
 - [ ] Write `tests/test_parameters.py` with the invariants: channel width 30;
       bar diameter <= 12; 28 >= 26; 2 mm arm clearance; 6 mm arm above bar;
       60 < 63 < 66; seat-bar gap 0.4; outboard interference 0.6; inboard
