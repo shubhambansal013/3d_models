@@ -94,7 +94,7 @@ All envelope points must be OUT of the bracket and bar at rest and after a
 | Phase | Title | Est. | Status | Notes |
 |---|---|---|---|---|
 | 1 | Scaffold + plate | ~5 min | done | 1 solid, 8.899 cm3 |
-| 2 | Arms | ~5 min | in-progress | |
+| 2 | Arms | ~5 min | done | 1 solid, 15.035 cm3 |
 | 3 | U-seats + bar + cache | ~8 min | pending | |
 | 4 | Export + Tier 1 | ~7 min | pending | |
 | 5 | Classifier oracle | ~6 min | pending | |
