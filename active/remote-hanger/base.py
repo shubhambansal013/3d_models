@@ -5,9 +5,11 @@ Two-piece tape-mounted hanger for a hospital-recliner remote. Assembly frame:
 x along the bed rail, y outward from the rail (plate back y=0, front y=3), z up
 (plate bottom z=0, top z=70). All dimensions in mm.
 
-This module currently owns the plate only; arms, U-seats, bar, tests, cache,
-and exports arrive in later plan phases.
+The module builds the bracket (plate, arms, buttresses, U-seats) and the
+separate bar, and exports both as STEP/STL from the __main__ block.
 """
+import os
+
 import cadquery as cq
 
 # ============================================================
@@ -21,6 +23,14 @@ BOTTOM_CORNER_R = 3.0   # Bottom corner radius (z=0)
 NOTCH_W = 14.0          # Bottom notch width along x (centered)
 NOTCH_H = 6.0           # Bottom notch height along z
 NOTCH_CORNER_R = 2.0    # Notch top corner radius
+
+# ============================================================
+# Tape Pad (flat back region; adds no geometry)
+# ============================================================
+TAPE_W = 30.0
+TAPE_L = 50.0
+TAPE_Z_MIN = 6.0
+TAPE_Z_MAX = 56.0
 
 # ============================================================
 # Arm Dimensions (assembly frame, mm)
@@ -56,6 +66,8 @@ HEAD_CENTER_X = 18.95   # Head centre x (outer face 19.7); inner face 18.2
 
 # Quarter-circle midpoint inset from a sharp 90-degree corner toward its centre.
 _CORNER_K = 1.0 - 2.0 ** -0.5
+
+OUTPUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
 
 
 def _plate_profile():
@@ -208,6 +220,19 @@ def _report(name, result):
     print("  volume: {:.3f} cm3".format(solid.Volume() / 1000.0))
 
 
+def export_parts():
+    """Export the bracket and bar as STEP and STL into output/."""
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    for name, result in (("bracket", bracket()), ("bar", bar())):
+        for suffix in ("step", "stl"):
+            path = os.path.join(OUTPUT_DIR, f"{name}.{suffix}")
+            cq.exporters.export(
+                result, path, tolerance=0.1, angularTolerance=0.5
+            )
+            print(f"  wrote {path}")
+
+
 if __name__ == "__main__":
     _report("bracket", bracket())
     _report("bar", bar())
+    export_parts()
