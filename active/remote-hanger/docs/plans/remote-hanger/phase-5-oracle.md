@@ -20,7 +20,7 @@ printability tests.
 
 ## Todos
 
-- [ ] Write `tests/test_classifier.py` with the bracket points:
+- [x] Write `tests/test_classifier.py` with the bracket points:
       `(0,1.5,40) IN`, `(15,1.5,40) IN`, `(0,1.5,69.5) IN`,
       `(0,1.5,70.5) OUT`, `(0,-1,40) OUT`, `(0,1.5,3) OUT`,
       `(10,1.5,3) IN`, `(17,10,40) IN`, `(17,30,50) IN`,
@@ -28,10 +28,10 @@ printability tests.
       `(0,20,40) OUT`, `(0,30,50) OUT`, `(0,40,60) OUT`,
       `(17,35,61) OUT`, `(17,35,64) OUT`, `(17,29,56) IN`,
       `(17,40.5,56) IN`, `(15.1,20,40) IN`, `(14.9,20,40) OUT`.
-- [ ] Add the bar points: `(0,35,59.5) IN`, `(0,35,60.5) OUT`,
+- [x] Add the bar points: `(0,35,59.5) IN`, `(0,35,60.5) OUT`,
       `(0,30.5,56) OUT`, `(0,39.5,56) OUT`, `(19.5,35,56) IN`,
       `(-19.5,35,56) IN`, `(20.0,35,56) OUT`, `(19.5,35,61) OUT`.
-- [ ] Run `python -m pytest active/remote-hanger/tests/test_classifier.py -q`
+- [x] Run `python -m pytest active/remote-hanger/tests/test_classifier.py -q`
       and commit. If a point fails, inspect the cache/probe first.
 
 ## Acceptance criteria
