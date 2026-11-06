@@ -67,7 +67,12 @@ part with end heads that stop it sliding through the seats. This avoids a
   (8.899) plus two arms cannot reach the old 9.6 cm3 estimate. The earlier
   "two arms 1.38 cm3" arithmetic was wrong. Oracle point (0,-1,40) OUT rules
   out a back tape pad. No strength test is planned, so the heavier result is
-  acceptable; phase 3 must rebaseline again after seat cuts.
+  acceptable. After the seat cuts and the outboard seat buttresses, phase 3
+  measured the final bracket at 14.463 cm3, inside the 13.8-14.8 target.
+- Decision: Add `_seat_buttress(side)` (step at z=51) as a phase-3 fix.
+  Rationale: the exact seat cut plus the frozen arm profile leaves the
+  outboard snap lip point-connected (3 solids). The buttress keeps the lip
+  attached without changing the mandated cut dimensions.
 - Decision: Print bracket back-down with arms up; print bar on its side or
   vertically with a brim. PETG default, PLA+ acceptable.
   Rationale: Bracket has no supports; bar is a simple round part.
@@ -95,7 +100,7 @@ All envelope points must be OUT of the bracket and bar at rest and after a
 |---|---|---|---|---|
 | 1 | Scaffold + plate | ~5 min | done | 1 solid, 8.899 cm3 |
 | 2 | Arms | ~5 min | done | 1 solid, 15.035 cm3 |
-| 3 | U-seats + bar + cache | ~8 min | pending | |
+| 3 | U-seats + bar + cache | ~8 min | done | 1 solid, 14.463 cm3; bar 2.042 cm3 |
 | 4 | Export + Tier 1 | ~7 min | pending | |
 | 5 | Classifier oracle | ~6 min | pending | |
 | 6 | Seat fit + lift-off | ~7 min | pending | |
