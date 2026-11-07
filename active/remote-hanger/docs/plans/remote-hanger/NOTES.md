@@ -2,7 +2,7 @@
 
 ## Current state & deviations (READ FIRST)
 
-- Current phase: phase 5 done; next is phase 6 (seat fit + lift-off).
+- Current phase: phase 6 done; next is phase 7 (printability + full suite).
 - Final bracket is verified: one solid, bbox x -22..22, y 0..41, z 0..70,
   volume 14.463 cm3. Final bar is one solid, bbox x -19.7..19.7,
   y 30.25..39.75, z 51.25..60.75, volume 2.042 cm3.
@@ -39,6 +39,19 @@
 - Added `TAPE_W=30`, `TAPE_L=50`, `TAPE_Z_MIN=6`, `TAPE_Z_MAX=56` to
   `base.py` so the tape-pad Tier 1 invariants derive from params. They add no
   geometry, so the caches are still valid.
+- Tier 3: `tests/test_seat_fit.py` has `hook_points(mouth)` (four PLAN
+  envelope bands, 3 samples along each band length at mid-thickness, both
+  x=+/-12.5) and the rest-clearance test. `tests/test_lift_off.py` reuses it
+  for the +20 mm lift plus four side-stop points and a 2.5 mm hook-clearance
+  invariant. 9 tests, all pass; 24 sampled points per mouth per pose.
+- Measured sparse clearances to the bar (radial, minus BAR_R): mouth 15 min
+  2.000 mm at rest / 8.772 mm after lift; mouth 25 min 2.500 mm / 9.500 mm.
+  No sampled envelope point is inside the bracket at rest or after lift.
+- Known tight spot (reported, geometry unchanged): a dense corner probe of the
+  mouth-15 short-tip lower-inboard corner (y=34.5, z=59.5) is 0.464 mm inside
+  the O8 bar at rest; it clears after any lift. The sparse suite does not
+  sample that band corner (it samples along each band's length), so all tests
+  pass. Do not "fix" it in phase 6; flag it if the design is revisited.
 - Gotchas that still matter: the U-seat neck is intentionally asymmetric
   (0.2 mm inboard clearance, 0.6 mm outboard snap interference); do not
   "centre" it. Plate outline is built in the `XZ` workplane with
@@ -119,3 +132,22 @@
 - `python -m pytest active/remote-hanger/tests/test_classifier.py -q`:
   29 passed in 0.05 s. No failures, so no cache/probe investigation needed.
 - Commit `446b7fa` (oracle).
+
+## 2026-11-07 — phase 6 executed
+- Added `tests/test_seat_fit.py` (`hook_points(mouth)` + rest clearance) and
+  `tests/test_lift_off.py` (+20 mm lift, side stops, 2.5 mm clearance).
+- Sampling: 3 points along each of the four PLAN bands at mid-thickness, at
+  x=+/-12.5, so 24 points per mouth per pose (well under 200).
+- `python -m pytest active/remote-hanger/tests -q`: 56 passed in 0.09 s
+  (9 new, 0.07 s for the two new files).
+- Measured sparse bar clearances: mouth 15 2.000/8.772 mm, mouth 25
+  2.500/9.500 mm at rest/after lift. Bracket: no sampled hits.
+- Reported, not fixed: the mouth-15 short-tip lower-inboard corner
+  (y=34.5, z=59.5) sits 0.464 mm inside the bar at rest (clears after lift).
+  The plan's formula puts the tip bottom at z=59.5 vs the bar surface
+  z=59.969 at y=34.5. Sparse suite samples band lengths, not corners.
+  Mouth 15 is the only affected case; mouth 25 clears.
+- Deviation: phase-file todo says assert *every* envelope point OUT; the
+  sparse suite asserts the sampled set (as the user asked). Corner caveat
+  recorded above.
+- Commit `c2d656d` (tests).
