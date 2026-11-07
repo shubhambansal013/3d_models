@@ -2,7 +2,7 @@
 
 ## Current state & deviations (READ FIRST)
 
-- Current phase: phase 6 done; next is phase 7 (printability + full suite).
+- Current phase: phase 7 done; next is phase 8 (README + goldens).
 - Final bracket is verified: one solid, bbox x -22..22, y 0..41, z 0..70,
   volume 14.463 cm3. Final bar is one solid, bbox x -19.7..19.7,
   y 30.25..39.75, z 51.25..60.75, volume 2.042 cm3.
@@ -45,6 +45,15 @@
   `tests/test_lift_off.py` reuses it for the +20 mm lift plus four side-stop
   points and a 2.5 mm hook-clearance invariant. All pass; 40 sampled points
   per mouth per pose.
+- Printability: `tests/test_printability.py` has 15 tests. `conftest.py` now
+  also exposes `bracket_solids`/`bar_solids` (raw cache solids) and
+  `bracket_solid`/`bar_solid` (the single solid). BBoxes come from
+  `BRepBndLib.Add_s` + `Bnd_Box.Get()`, not CadQuery's `BoundingBox()`, since
+  the cache loader returns raw `TopoDS_Shape`. Checks: one solid each, min
+  wall 1.8 mm (outboard lip), 41.7 deg underside, U-seat top z=67 > arm top
+  z=66 so the seat is open-top (classifier confirms out above the arm), bboxes
+  match, volumes in range, total 16.505 cm3 < 17, PLA 20.47 g / PETG 20.96 g
+  < 22. Full suite: 73 passed in 0.13 s.
 - Measured clearances to the bar (radial, minus BAR_R): mouth 15 min 0.5 mm
   at rest (top/bottom curve), mouth 25 min 0.5 mm; both clear after lift.
   No sampled envelope point is inside the bracket at rest or after lift.
@@ -148,3 +157,17 @@
 - Measured bar clearance: mouth 15 min 0.5 mm at rest, mouth 25 min 0.5 mm;
   both clear after the +20 mm lift. No bracket hits.
 - Commit `c2d656d` (tests); probe correction committed separately.
+
+## 2026-11-07 — phase 7 executed
+- Added `tests/test_printability.py` (15 tests) plus `bracket_solids`/
+  `bar_solids`/`bracket_solid`/`bar_solid` fixtures in `conftest.py`.
+- No geometry changes; the caches and all prior tests are untouched.
+- Measured from the caches: bracket 14.463 cm3, bar 2.042 cm3, total
+  16.505 cm3; PLA 20.466 g, PETG 20.961 g (both under the 22 g cap).
+- Bboxes: bracket 44 x 41 x 70, bar 39.4 x 9.5 x 9.5. Open-top bridge check:
+  `U_SEAT_Z_MAX` 67 > arm top 66; classifier points above the arm top at both
+  seats are OUT, and the channel centre (0,35,56) is OUT.
+- Deviation: raw cache solids are `TopoDS_Shape`, so bbox uses
+  `BRepBndLib.Add_s`/`Bnd_Box.Get()` rather than CadQuery `BoundingBox()`.
+- `python -m pytest active/remote-hanger/tests -q`: 73 passed in 0.13 s.
+- Commit `0fa933a` (printability test + fixtures); status commit follows.

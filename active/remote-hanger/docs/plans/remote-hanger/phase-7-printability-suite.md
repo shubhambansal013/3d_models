@@ -21,16 +21,16 @@ README or prune plans.
 
 ## Todos
 
-- [ ] Write `tests/test_printability.py`: assert bracket and bar are one
+- [x] Write `tests/test_printability.py`: assert bracket and bar are one
       solid each; min wall >= 0.8 mm; arm underside angle <= 45 deg; no
       unsupported bridge > 10 mm; bracket bbox 44 x 41 x 70; bar bbox
       39.4 x 9.5 x 9.5; bracket volume 13.8-14.8 cm3; bar volume 1.9-2.2 cm3.
-- [ ] Add a weight sanity check: PLA 1.24 g/cm3 and PETG 1.27 g/cm3, total
+- [x] Add a weight sanity check: PLA 1.24 g/cm3 and PETG 1.27 g/cm3, total
       volume under 17 cm3, weight under 22 g (expected ~20.4 g PLA / ~20.9 g
       PETG).
-- [ ] Run `python -m pytest active/remote-hanger/tests -q`; confirm under
+- [x] Run `python -m pytest active/remote-hanger/tests -q`; confirm under
       ~60 s and all tests green.
-- [ ] Commit the printability test and any fixture adjustments.
+- [x] Commit the printability test and any fixture adjustments.
 
 ## Acceptance criteria
 
