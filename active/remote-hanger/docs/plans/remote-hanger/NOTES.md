@@ -2,7 +2,12 @@
 
 ## Current state & deviations (READ FIRST)
 
-- Current phase: phase 7 done; next is phase 8 (README + goldens).
+- Current phase: phase 8 done; next is phase 9 (final verify + prune).
+- `active/remote-hanger/README.md` is written and self-contained: overview,
+  key decisions, OCC golden-numbers table, verification commands, layout,
+  hook envelope. All goldens match the caches (bracket 14.463 cm3, bar
+  2.042 cm3, total 16.505 cm3, PLA 20.466 g, PETG 20.961 g). Suite still
+  73 passed in 0.13 s.
 - Final bracket is verified: one solid, bbox x -22..22, y 0..41, z 0..70,
   volume 14.463 cm3. Final bar is one solid, bbox x -19.7..19.7,
   y 30.25..39.75, z 51.25..60.75, volume 2.042 cm3.
@@ -171,3 +176,14 @@
   `BRepBndLib.Add_s`/`Bnd_Box.Get()` rather than CadQuery `BoundingBox()`.
 - `python -m pytest active/remote-hanger/tests -q`: 73 passed in 0.13 s.
 - Commit `0fa933a` (printability test + fixtures); status commit follows.
+
+## 2026-11-07 — phase 8 executed
+- Wrote `active/remote-hanger/README.md`: overview (remote J/S hook 25 x 60 mm,
+  mouth 15-25 mm, material 2-4 mm; removable Command-strip tape on a flat
+  wooden bed rail), two-part bracket + snap-in bar, key decisions, OCC golden
+  table, verification commands, layout, and hook envelope.
+- Re-measured the caches directly to confirm every golden: bracket
+  14.4626 cm3, bar 2.0423 cm3, total 16.5049 cm3, PLA 20.466 g, PETG
+  20.961 g. Bboxes match: bracket 44 x 41 x 70, bar 39.4 x 9.5 x 9.5.
+- No geometry or test changes. Suite: 73 passed in 0.13 s.
+- Commit `d53cf1c` (README + phase todos); status commit follows.
