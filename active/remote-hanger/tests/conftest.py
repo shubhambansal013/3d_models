@@ -90,6 +90,26 @@ def _probe(path, label, volume_range, expected):
 
 
 @pytest.fixture(scope="session")
+def bracket_solids():
+    return _load_solids(BRACKET_CACHE)
+
+
+@pytest.fixture(scope="session")
+def bar_solids():
+    return _load_solids(BAR_CACHE)
+
+
+@pytest.fixture(scope="session")
+def bracket_solid(bracket_solids):
+    return bracket_solids[0]
+
+
+@pytest.fixture(scope="session")
+def bar_solid(bar_solids):
+    return bar_solids[0]
+
+
+@pytest.fixture(scope="session")
 def bracket_probe():
     return _probe(BRACKET_CACHE, "bracket", BRACKET_VOLUME_RANGE, 14.46)
 
