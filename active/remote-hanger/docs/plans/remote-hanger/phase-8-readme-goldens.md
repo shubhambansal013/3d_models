@@ -20,14 +20,14 @@ Owns `active/remote-hanger/README.md`. Does **not** change geometry or tests.
 
 ## Todos
 
-- [ ] Write `README.md` overview: remote J-hook dimensions, tape mounting,
+- [x] Write `README.md` overview: remote J-hook dimensions, tape mounting,
       two-part bracket + bar, open cradle, lift-off.
-- [ ] Add a key-decisions section: two parts, assembly frame, 44 x 70 x 3
+- [x] Add a key-decisions section: two parts, assembly frame, 44 x 70 x 3
       plate, 3 mm arms, 8 mm bar, asymmetric snap seat, print orientation.
-- [ ] Add a golden-numbers table measured with the OCC kernel: bracket/bar
+- [x] Add a golden-numbers table measured with the OCC kernel: bracket/bar
       bbox, volumes, total volume, PLA/PETG weight, seat clearances, arm
       angle, channel width, hook mouth range, side clearance.
-- [ ] Add verification commands and layout; commit the README.
+- [x] Add verification commands and layout; commit the README.
 
 ## Acceptance criteria
 
