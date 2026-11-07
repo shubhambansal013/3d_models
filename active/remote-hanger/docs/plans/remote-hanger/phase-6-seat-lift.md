@@ -24,7 +24,7 @@ change geometry or add printability tests.
 - [x] Add a `hook_points(mouth)` helper in the test file using x=+/-12.5 and
       the four envelope bands from `PLAN.md` "Hook envelope": long leg,
       short tip, top curve, bottom curve. Use `hook_t=4`, `bar_r=4`,
-      `bar_center=(35,56)`. Samples 3 points along each band length.
+      `bar_center=(35,56)`. Samples each band's four corners and centre.
 - [x] Write `test_seat_fit.py` to assert every sampled mouth=15 and mouth=25
       envelope point is OUT of both the bracket and the bar.
 - [x] Write `test_lift_off.py` to lift the same envelope by +20 mm in z and
@@ -34,11 +34,12 @@ change geometry or add printability tests.
 
 ## Deviation
 
-- Sparse sampling (3 points per band along its length) is as instructed; it
-  does not include the band corners. A dense corner probe found the mouth-15
-  short-tip lower-inboard corner (y=34.5, z=59.5) 0.464 mm inside the bar at
-  rest. Reported in `NOTES.md`; geometry unchanged, so the acceptance
-  "envelopes clear" holds for the sampled set only.
+- The first sparse sampling missed band corners. A corner probe found the
+  mouth-15 short-tip lower-inboard corner inside the bar. The cause was a
+  probe-formula typo: the short-tip upper y bound was `bar_y - 0.5` instead
+  of `bar_y - mouth/2 - 0.5`, making the 4 mm tip overlap the bar. Corrected
+  the formula in `PLAN.md`, sampled all band corners plus centres, and added
+  a direct short-tip-corner regression test. Geometry is unchanged.
 
 ## Acceptance criteria
 

@@ -90,7 +90,7 @@ thickness 4, bar radius 4. For mouth 15 and 25:
 
 - Long leg: y=35+mouth/2+0.5 .. 35+mouth/2+4;
   z=56-60 .. 56+(mouth/2-4).
-- Short tip: y=35-mouth/2-4 .. 35-0.5;
+- Short tip: y=35-mouth/2-4 .. 35-mouth/2-0.5;
   z=56+(mouth/2-4) .. 56+10.
 - Top curve: y=35-mouth/2+0.5 .. 35+mouth/2-0.5;
   z=56+4+0.5 .. 56+(mouth/2-4)+4.

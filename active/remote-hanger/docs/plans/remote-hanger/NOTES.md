@@ -40,18 +40,19 @@
   `base.py` so the tape-pad Tier 1 invariants derive from params. They add no
   geometry, so the caches are still valid.
 - Tier 3: `tests/test_seat_fit.py` has `hook_points(mouth)` (four PLAN
-  envelope bands, 3 samples along each band length at mid-thickness, both
-  x=+/-12.5) and the rest-clearance test. `tests/test_lift_off.py` reuses it
-  for the +20 mm lift plus four side-stop points and a 2.5 mm hook-clearance
-  invariant. 9 tests, all pass; 24 sampled points per mouth per pose.
-- Measured sparse clearances to the bar (radial, minus BAR_R): mouth 15 min
-  2.000 mm at rest / 8.772 mm after lift; mouth 25 min 2.500 mm / 9.500 mm.
+  envelope bands, four corners + centre per band, both x=+/-12.5) and the
+  rest-clearance test plus a short-tip-corner regression test.
+  `tests/test_lift_off.py` reuses it for the +20 mm lift plus four side-stop
+  points and a 2.5 mm hook-clearance invariant. All pass; 40 sampled points
+  per mouth per pose.
+- Measured clearances to the bar (radial, minus BAR_R): mouth 15 min 0.5 mm
+  at rest (top/bottom curve), mouth 25 min 0.5 mm; both clear after lift.
   No sampled envelope point is inside the bracket at rest or after lift.
-- Known tight spot (reported, geometry unchanged): a dense corner probe of the
-  mouth-15 short-tip lower-inboard corner (y=34.5, z=59.5) is 0.464 mm inside
-  the O8 bar at rest; it clears after any lift. The sparse suite does not
-  sample that band corner (it samples along each band's length), so all tests
-  pass. Do not "fix" it in phase 6; flag it if the design is revisited.
+- Probe-formula correction: the first short-tip upper y bound was
+  `bar_y - 0.5`; it must be `bar_y - mouth/2 - 0.5` (the 4 mm tip sits
+  0.5 mm inside the mouth boundary). The old formula put the mouth-15
+  lower-inboard corner 0.464 mm inside the bar. Fixed in `PLAN.md` and
+  `tests/test_seat_fit.py`; geometry unchanged.
 - Gotchas that still matter: the U-seat neck is intentionally asymmetric
   (0.2 mm inboard clearance, 0.6 mm outboard snap interference); do not
   "centre" it. Plate outline is built in the `XZ` workplane with
@@ -136,18 +137,14 @@
 ## 2026-11-07 — phase 6 executed
 - Added `tests/test_seat_fit.py` (`hook_points(mouth)` + rest clearance) and
   `tests/test_lift_off.py` (+20 mm lift, side stops, 2.5 mm clearance).
-- Sampling: 3 points along each of the four PLAN bands at mid-thickness, at
-  x=+/-12.5, so 24 points per mouth per pose (well under 200).
-- `python -m pytest active/remote-hanger/tests -q`: 56 passed in 0.09 s
-  (9 new, 0.07 s for the two new files).
-- Measured sparse bar clearances: mouth 15 2.000/8.772 mm, mouth 25
-  2.500/9.500 mm at rest/after lift. Bracket: no sampled hits.
-- Reported, not fixed: the mouth-15 short-tip lower-inboard corner
-  (y=34.5, z=59.5) sits 0.464 mm inside the bar at rest (clears after lift).
-  The plan's formula puts the tip bottom at z=59.5 vs the bar surface
-  z=59.969 at y=34.5. Sparse suite samples band lengths, not corners.
-  Mouth 15 is the only affected case; mouth 25 clears.
-- Deviation: phase-file todo says assert *every* envelope point OUT; the
-  sparse suite asserts the sampled set (as the user asked). Corner caveat
-  recorded above.
-- Commit `c2d656d` (tests).
+- First pass sampled 3 points along each band length at mid-thickness (24
+  points per mouth per pose) and passed 56 tests, but a dense corner probe
+  found the mouth-15 short-tip lower-inboard corner 0.464 mm inside the bar.
+- Root cause was a probe-formula typo, not geometry: the short-tip upper y
+  bound was `bar_y - 0.5`; it must be `bar_y - mouth/2 - 0.5`. Fixed PLAN.md,
+  sampled band corners + centres, and added a short-tip-corner regression
+  test. Geometry and caches are unchanged.
+- `python -m pytest active/remote-hanger/tests -q`: 58 passed in 0.09 s.
+- Measured bar clearance: mouth 15 min 0.5 mm at rest, mouth 25 min 0.5 mm;
+  both clear after the +20 mm lift. No bracket hits.
+- Commit `c2d656d` (tests); probe correction committed separately.

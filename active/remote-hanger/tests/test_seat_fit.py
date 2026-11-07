@@ -1,9 +1,9 @@
 """Tier 3: sparse hook-envelope clearance at rest (assembly frame).
 
 The four bands come from PLAN.md "Hook envelope": long leg, short tip, top
-curve, bottom curve. Each band is sampled at a few points along its length at
-mid-thickness, at both hook sides (x=+/-12.5). Every sampled point must be
-OUT of the bracket and the bar, counted with OCC BRepClass3d_SolidClassifier.
+curve, bottom curve. Each band is sampled at its four corners and centre, at
+both hook sides (x=+/-12.5). Every sampled point must be OUT of the bracket
+and the bar, counted with OCC BRepClass3d_SolidClassifier.
 """
 
 import pytest
@@ -16,15 +16,19 @@ BAR_R = 4.0
 MAX_POINTS_PER_POSE = 200
 
 
-def _band_samples(y_range, z_range, along):
-    """A few samples along a band's length at its mid-thickness."""
+def _band_samples(y_range, z_range):
+    """Band corners plus centre, so a box-corner collision cannot slip through."""
     y_lo, y_hi = y_range
     z_lo, z_hi = z_range
-    if along == "z":
-        y = (y_lo + y_hi) / 2.0
-        return [(y, z_lo), (y, (z_lo + z_hi) / 2.0), (y, z_hi)]
-    z = (z_lo + z_hi) / 2.0
-    return [(y_lo, z), ((y_lo + y_hi) / 2.0, z), (y_hi, z)]
+    y_mid = (y_lo + y_hi) / 2.0
+    z_mid = (z_lo + z_hi) / 2.0
+    return [
+        (y_lo, z_lo),
+        (y_hi, z_lo),
+        (y_lo, z_hi),
+        (y_hi, z_hi),
+        (y_mid, z_mid),
+    ]
 
 
 def hook_points(mouth):
@@ -35,27 +39,23 @@ def hook_points(mouth):
         (
             (yc + half + 0.5, yc + half + HOOK_T),
             (zc - 60.0, zc + (half - HOOK_T)),
-            "z",
         ),
         (
-            (yc - half - HOOK_T, yc - 0.5),
+            (yc - half - HOOK_T, yc - half - 0.5),
             (zc + (half - HOOK_T), zc + 10.0),
-            "z",
         ),
         (
             (yc - half + 0.5, yc + half - 0.5),
             (zc + HOOK_T + 0.5, zc + (half - HOOK_T) + HOOK_T),
-            "y",
         ),
         (
             (yc - half + 0.5, yc + half - 0.5),
             (zc - HOOK_T - HOOK_T - 0.5, zc - HOOK_T - 0.5),
-            "y",
         ),
     )
     points = []
-    for y_range, z_range, along in bands:
-        for y, z in _band_samples(y_range, z_range, along):
+    for y_range, z_range in bands:
+        for y, z in _band_samples(y_range, z_range):
             for x in (HOOK_HALF_W, -HOOK_HALF_W):
                 points.append((x, y, z))
     return points
@@ -76,3 +76,11 @@ def test_hook_envelope_clears_at_rest(mouth, bracket_contains, bar_contains):
     points = hook_points(mouth)
     assert len(points) <= MAX_POINTS_PER_POSE
     assert _inside(points, bracket_contains, bar_contains) == []
+
+
+@pytest.mark.parametrize("mouth", [15, 25])
+def test_short_tip_lower_inboard_corner_clears(mouth, bracket_contains, bar_contains):
+    half = mouth / 2.0
+    point = (HOOK_HALF_W, BAR_CENTER_Y - half - 0.5, BAR_CENTER_Z + (half - HOOK_T))
+    assert not bracket_contains([point])[0]
+    assert not bar_contains([point])[0]
